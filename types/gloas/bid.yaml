@@ -1,23 +1,10 @@
 Gloas:
-  BuilderBid:
-    description: "The `BuilderBid` object from the Builder API Deneb spec."
-    allOf:
-      - type: object
-        required: [execution_payload_bid, execution_payload_envelope_root]
-        properties:
-          execution_payload_bid:
-            $ref: "../../beacon-apis/types/gloas/execution_payload_bid.yaml#/Gloas/ExecutionPayloadBid"
-            description: "`ExecutionPayloadBid` to use in block proposal."
-          execution_payload_envelope_root:
-            $ref: "../../beacon-apis/types/primitive.yaml#/Root"
-            description: "Hash tree root of the execution payload envelope to use in block proposal."
-
   SignedBuilderBid:
     type: object
     description: "The `SignedBuilderBid` object from the Builder API spec."
-    required: [message, signature]
+    required: [execution_payload_bid, signature]
     properties:
       message:
-        $ref: "#/Gloas/BuilderBid"
+        $ref: "../../beacon-apis/types/gloas/execution_payload_bid.yaml#/Gloas/ExecutionPayloadBid"
       signature:
         $ref: "../../beacon-apis/types/primitive.yaml#/Signature"

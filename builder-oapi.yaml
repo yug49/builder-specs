@@ -55,8 +55,10 @@ paths:
     $ref: "./apis/builder/header.yaml"
   /eth/v1/builder/execution_payload_bid/{slot}/{parent_hash}/{pubkey}:
     $ref: "./apis/builder/execution_payload_bid.yaml"
-  /eth/v1/builder/signed_block_and_envelope_root:
-    $ref: "./apis/builder/signed_block_and_envelope_root.yaml"
+  /eth/v1/builder/beacon_block:
+    $ref: "./apis/builder/beacon_block.yaml"
+  /eth/v1/builder/execution_payload_envelope_root:
+    $ref: "./apis/builder/execution_payload_envelope_root.yaml"
   /eth/v1/builder/blinded_blocks:
     $ref: "./apis/builder/blinded_blocks.yaml"
   /eth/v2/builder/blinded_blocks:
@@ -108,9 +110,6 @@ components:
       $ref: "./types/fulu/execution_payload_and_blobs_bundle.yaml#/Fulu/ExecutionPayloadAndBlobsBundle"
     Gloas.SignedBuilderBid:
       $ref: "./types/gloas/bid.yaml#/Gloas/SignedBuilderBid"
-    Gloas.SignedBlockAndEnvelopeRoot:
-      $ref: "./types/gloas/signed_block_and_envelope_root.yaml#/Gloas/SignedBlockAndEnvelopeRoot"
-
 
   responses:
     InternalError:

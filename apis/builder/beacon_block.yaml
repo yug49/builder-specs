@@ -1,14 +1,16 @@
 post:
-  operationId: "submitSignedBlockAndEnvelopeRoot"
-  summary: Submit a signed beacon block with the execution payload bid along with the signature of the execution payload envelope root.
+  operationId: "submitSignedBeaconBlock"
+  summary: Submit a signed beacon block with the execution payload bid.
   description: |
-    Submits a `SignedBlockAndEnvelopeRoot` to the builder, binding the proposer
+    Submits a `SignedBeaconBlock` to the builder, binding the proposer
     to the bid.
 
-    A success response (202) indicates that the signed builder bid response was
-    valid. If the signed builder bid response was invalid, then the builder
+    A success response (200) indicates that the signed beacon block was
+    valid. If the signed beacon block was invalid, then the builder
     must return an error response (400) with a description of the validation
     failure.
+
+    On success response (200), the builder returns the signing root of the execution payload envelope.
   tags:
     - Builder
   parameters:
@@ -19,19 +21,28 @@ post:
       name: Eth-Consensus-Version
       description: "The active consensus version to which the block being submitted belongs. Required if request is SSZ encoded."
   requestBody:
-    description: A `SignedBlockAndEnvelopeRoot`.
+    description: A `SignedBeaconBlock`.
     required: true
     content:
       application/json:
         schema:
           anyOf:
-            - $ref: "../../builder-oapi.yaml#/components/schemas/Gloas.SignedBlockAndEnvelopeRoot"
+            - $ref: "../../beacon-apis/types/gloas/block.yaml#/Gloas/SignedBeaconBlock"
       application/octet-stream:
         schema:
-          description: "SSZ serialized `SignedBlockAndEnvelopeRoot` bytes. Use content type header to indicate that SSZ data is contained in the request body."
+          description: "SSZ serialized `SignedBeaconBlock` bytes. Use content type header to indicate that SSZ data is contained in the request body."
   responses:
-    "202":
+    "200":
       description: Success response.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data]
+            properties:
+              data:
+                $ref: "../../builder-oapi.yaml#/components/schemas/Root"
+                description: "The signing root of the execution payload envelope."
     "400":
       description: Error response.
       content:

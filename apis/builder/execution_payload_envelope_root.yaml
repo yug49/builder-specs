@@ -1,0 +1,50 @@
+post:
+  operationId: "submitSignedExecutionPayloadEnvelopeRoot"
+  summary: Submit a signed execution payload envelope root.
+  description: |
+    Submits a `SignedExecutionPayloadEnvelopeRoot` to the builder.
+
+    A success response (200) indicates that the signed execution payload envelope root was
+    valid. If the signed execution payload envelope root was invalid, then the builder
+    must return an error response (400) with a description of the validation
+    failure.
+  tags:
+    - Builder
+  parameters:
+    - in: header
+      schema:
+        $ref: "../../builder-oapi.yaml#/components/schemas/ConsensusVersion"
+      required: false
+      name: Eth-Consensus-Version
+      description: "The active consensus version to which the block being submitted belongs. Required if request is SSZ encoded."
+  requestBody:
+    description: A `SignedExecutionPayloadEnvelopeRoot`.
+    required: true
+    content:
+      application/json:
+        schema:
+          anyOf:
+            - type: object
+              required: [signature]
+              properties:
+                signature:
+                  $ref: "../../beacon-apis/types/primitive.yaml#/Signature"
+      application/octet-stream:
+        schema:
+          description: "SSZ serialized `Signature` bytes. Use content type header to indicate that SSZ data is contained in the request body."
+  responses:
+    "202":
+      description: Success response.
+    "400":
+      description: Error response.
+      content:
+        application/json:
+          schema:
+            $ref: "../../builder-oapi.yaml#/components/schemas/ErrorMessage"
+          example:
+            code: 400
+            message: "Invalid signed envelope root: missing signature"
+    "415":
+      $ref: "../../builder-oapi.yaml#/components/responses/UnsupportedMediaType"
+    "500":
+      $ref: "../../builder-oapi.yaml#/components/responses/InternalError"
