@@ -57,8 +57,8 @@ paths:
     $ref: "./apis/builder/execution_payload_bid.yaml"
   /eth/v1/builder/beacon_block:
     $ref: "./apis/builder/beacon_block.yaml"
-  /eth/v1/builder/execution_payload_envelope_root:
-    $ref: "./apis/builder/execution_payload_envelope_root.yaml"
+  /eth/v1/builder/execution_payload_envelope:
+    $ref: "./apis/builder/execution_payload_envelope.yaml"
   /eth/v1/builder/blinded_blocks:
     $ref: "./apis/builder/blinded_blocks.yaml"
   /eth/v2/builder/blinded_blocks:
