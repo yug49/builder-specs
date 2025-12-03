@@ -10,7 +10,7 @@ post:
     must return an error response (400) with a description of the validation
     failure.
 
-    On success response (200), the builder returns the signing root of the execution payload envelope.
+    On success response (200), the builder returns the blinded execution payload envelope.
   tags:
     - Builder
   parameters:
@@ -41,8 +41,8 @@ post:
             required: [data]
             properties:
               data:
-                $ref: "../../builder-oapi.yaml#/components/schemas/Root"
-                description: "The signing root of the execution payload envelope."
+                $ref: "../../types/gloas/blinded_execution_payload_envelope.yaml#/Gloas/BlindedExecutionPayloadEnvelope"
+                description: "The blinded execution payload envelope."
     "400":
       description: Error response.
       content:

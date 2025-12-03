@@ -1,0 +1,39 @@
+Gloas:
+  BlindedExecutionPayloadEnvelope:
+    type: object
+    description: "The `BlindedExecutionPayloadEnvelope` object from the Builder API spec. The execution payload envelope is blinded by the builder BLS key."
+    required: [payload, execution_requests, builder_index, beacon_block_root, slot, blob_kzg_commitments, state_root]
+    properties:
+      payload_root:
+        $ref: "../primitive.yaml#/Root"
+        description: "Root of the execution payload"
+      execution_requests_root:
+        $ref: "../primitive.yaml#/Root"
+        description: "Root of the execution requests"
+      builder_index:
+        $ref: "../primitive.yaml#/Uint64"
+        description: "Index of the builder that created this execution payload envelope"
+      beacon_block_root:
+        $ref: "../primitive.yaml#/Root"
+        description: "Root of the beacon block for this payload"
+      slot:
+        $ref: "../primitive.yaml#/Uint64"
+        description: "Slot number for this execution payload"
+      blob_kzg_commitments:
+        type: array
+        items:
+          $ref: "../primitive.yaml#/KZGCommitment"
+        minItems: 0
+        maxItems: 4096
+      state_root:
+        $ref: "../primitive.yaml#/Root"
+        description: "Beacon state root after executing this payload"
+  SignedBlindedExecutionPayloadEnvelope:
+    type: object
+    description: "The `SignedBlindedExecutionPayloadEnvelope` object from the Builder API spec. The execution payload envelope is signed by the proposer's BLS key."
+    required: [message, signature]
+    properties:
+      message:
+        $ref: "#/Gloas/BlindedExecutionPayloadEnvelope"
+      signature:
+        $ref: "../primitive.yaml#/Signature"

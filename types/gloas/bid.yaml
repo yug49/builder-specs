@@ -1,7 +1,7 @@
 Gloas:
   SignedBuilderBid:
     type: object
-    description: "The `SignedBuilderBid` object from the Builder API spec."
+    description: "The `SignedBuilderBid` object from the Builder API spec. The bid is signed by the builder BLS key."
     required: [execution_payload_bid, signature]
     properties:
       message:

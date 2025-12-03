@@ -1,11 +1,11 @@
 post:
-  operationId: "submitSignedExecutionPayloadEnvelopeRoot"
+  operationId: "submitSignedBlindedExecutionPayloadEnvelope"
   summary: Submit a signed execution payload envelope root.
   description: |
-    Submits a `SignedExecutionPayloadEnvelopeRoot` to the builder.
+    Submits a `SignedBlindedExecutionPayloadEnvelope` to the builder.
 
-    A success response (200) indicates that the signed execution payload envelope root was
-    valid. If the signed execution payload envelope root was invalid, then the builder
+    A success response (202) indicates that the signed blinded execution payload envelope was
+    valid. If the signed blinded execution payload envelope was invalid, then the builder
     must return an error response (400) with a description of the validation
     failure.
   tags:
@@ -18,20 +18,16 @@ post:
       name: Eth-Consensus-Version
       description: "The active consensus version to which the block being submitted belongs. Required if request is SSZ encoded."
   requestBody:
-    description: A `SignedExecutionPayloadEnvelopeRoot`.
+    description: A `SignedBlindedExecutionPayloadEnvelope`.
     required: true
     content:
       application/json:
         schema:
           anyOf:
-            - type: object
-              required: [signature]
-              properties:
-                signature:
-                  $ref: "../../beacon-apis/types/primitive.yaml#/Signature"
+            - $ref: "../../types/gloas/blinded_execution_payload_envelope.yaml#/Gloas/SignedBlindedExecutionPayloadEnvelope"
       application/octet-stream:
         schema:
-          description: "SSZ serialized `Signature` bytes. Use content type header to indicate that SSZ data is contained in the request body."
+          description: "SSZ serialized `SignedBlindedExecutionPayloadEnvelope` bytes. Use content type header to indicate that SSZ data is contained in the request body."
   responses:
     "202":
       description: Success response.
@@ -43,7 +39,7 @@ post:
             $ref: "../../builder-oapi.yaml#/components/schemas/ErrorMessage"
           example:
             code: 400
-            message: "Invalid signed envelope root: missing signature"
+            message: "Invalid signed blinded execution payload envelope: missing signature"
     "415":
       $ref: "../../builder-oapi.yaml#/components/responses/UnsupportedMediaType"
     "500":
