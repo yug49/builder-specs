@@ -1,6 +1,6 @@
 post:
   operationId: "submitSignedBlindedExecutionPayloadEnvelope"
-  summary: Submit a signed execution payload envelope root.
+  summary: Submit a signed blinded execution payload envelope.
   description: |
     Submits a `SignedBlindedExecutionPayloadEnvelope` to the builder.
 
